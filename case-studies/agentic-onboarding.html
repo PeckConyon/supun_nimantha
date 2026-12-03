@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Agentic onboarding | Supun Nimantha</title><meta name="description" content="How Supun Nimantha directed Claude Code agents through clinical study and sponsor onboarding, verification, controlled deployment and data lineage."><link rel="icon" href="../favicon.svg"></head><body>
-
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Agentic onboarding, as built | Supun Nimantha</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +154,16 @@ svg .bd text { fill: var(--badge-fg) !important; font: 600 10.5px var(--body); t
 .st.next { background: transparent; color: var(--muted); border-color: var(--muted); border-style: dashed; }
 .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; }
 .box { background: var(--card); border: 1px solid var(--soft); border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+
+.st { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 10px; font: 600 11.5px var(--body); white-space: nowrap; border: 1px solid; }
+.st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.st.b { color: var(--host-ink); background: var(--host-bg); border-color: var(--host); }
+.st.p { color: var(--job-ink); background: var(--job-bg); border-color: var(--job); }
+.st.n { color: var(--muted); background: transparent; border-color: var(--soft); border-style: dashed; }
+.stnote { border-left: 4px solid var(--soft); background: var(--card); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; display: grid; gap: 6px; }
+.stnote.b { border-left-color: var(--host); } .stnote.p { border-left-color: var(--job); } .stnote.n { border-left-color: var(--muted); }
+svg .bd.sb circle { fill: var(--host); } svg .bd.sp circle { fill: var(--job); }
+svg .bd.sn circle { fill: var(--card); stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 3 2; } svg .bd.sn text { fill: var(--muted) !important; }
 .small-h { font-size: 15px; margin: 18px 0 8px; }
 .box ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; }
 .box ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; font-size: 14.5px; }
@@ -178,7 +188,6 @@ svg .ln { font: 600 13px var(--display); fill: var(--fg); }
 svg .lns { font: 400 11.5px var(--body); fill: var(--muted); }
 .yes { color: var(--fail-ink); font-weight: 600; } .no { color: var(--host-ink); font-weight: 600; }
 </style>
-
 <style>
 body { font-size:16px; }
 .case-nav { display:flex; flex-wrap:wrap; gap:12px 24px; padding:16px 0; border-bottom:1px solid var(--soft); }
@@ -194,40 +203,72 @@ body { font-size:16px; }
 @media(max-width:600px) { .application-summary,.lineage-gallery figure { padding:16px; } .wrap { gap:36px; } }
 </style>
 <div class="wrap">
-<nav class="case-nav" aria-label="Case-study navigation"><a href="../index.html">Supun Nimantha · Portfolio</a><a href="#application-summary">Application summary</a><a href="#pipeline">Pipeline walkthrough</a><a href="#lineage-screenshots">Data Lineage</a><a href="#lessons">Lessons learned</a></nav>
+<nav class="case-nav" aria-label="Case-study navigation"><a href="../index.html">Supun Nimantha · Portfolio</a><a href="#pipeline">Pipeline walkthrough</a><a href="#lineage-screenshots">Data Lineage</a><a href="#lessons">Lessons learned</a></nav>
 
 <header class="hero">
-  <span class="eyebrow">Case study · AI agents in a regulated product</span>
-  <h1>Agentic onboarding: from new trial data to a live study, and a live sponsor</h1>
-  <p class="lede">A pipeline in which Claude Code agents add a new clinical study, or a whole new pharmaceutical sponsor with its first study, to a multi-sponsor trial-data platform. Everything starts from one internal admin site. Agents write and test every change as a pull request; a deterministic provisioner, not the agent, touches DNS, identities and secrets; once every check passes, the change is merged and deployed automatically, and developers, QA and the medical team take the running study over.</p>
+  <span class="eyebrow">Case study · as built, 3 December 2026</span>
+  <h1>Agentic onboarding, as built: what runs today, what is in progress, and the plan</h1>
+  <p class="lede">Claude Code agents that add a new clinical study to a multi-sponsor trial-data platform. Today a platform admin presses Start in the sponsor's app; a runner on our server prepares the job; an agent in a firewalled container writes the study across the API and the web, tests it running against made-up data, checks every page in a browser and opens pull requests that people review and merge. A self-review step and an AI PR reviewer are built and being installed. New sponsors, automatic release and the provisioner are designed but not built. Every part of this page is marked with its status.</p>
   <dl class="facts">
     <div><dt>My role</dt><dd>Designed the architecture and safety model, led the build with one junior developer, reviewed and hardened every stage</dd></div>
     <div><dt>Agents</dt><dd>Claude Code, running unattended in a fresh container for each job</dd></div>
     <div><dt>Platform</dt><dd>.NET 10 API, Next.js web, GraphQL, file-based study data, self-hosted Gitea, Caddy, one Ubuntu server</dd></div>
-    <div><dt>Scope</dt><dd>New study for an existing sponsor; new sponsor with its first study, from data upload to a site the study team signs in to</dd></div>
+    <div><dt>Scope today</dt><dd>New study for an existing sponsor, from uploaded data to pull requests in both repos. First study onboarded: one sponsor's study on the R&amp;D repos.</dd></div>
   </dl>
-  <p class="small muted">Infrastructure names are omitted. The supplied lineage screenshots retain their study context and use placeholder subject values and raw rows.</p>
+  <p class="small muted">The narrative omits client, study, domain and server names. The lineage screenshots retain their study context and use placeholder subject values.</p>
 </header>
-
-<section id="application-summary" class="application-summary" aria-labelledby="application-heading">
-<span class="eyebrow">Engineering with AI agents</span><h2 id="application-heading">The work, the checks and the lessons</h2>
-<p><strong>What I delivered.</strong> I designed and led the build with one junior developer. The full study and sponsor onboarding pipeline has been demonstrated end to end, from intake through controlled dev deployment. Production promotion remains with the team.</p>
-<p><strong>What I asked the agents to do.</strong> Generate study models and imports, wire API and web features, write lineage manifests and propose sponsor configuration under versioned instructions. Clinical decisions remain explicit business-rule TODOs.</p>
-<p><strong>How I checked the output.</strong> Protected acceptance tests, builds, a running API, Playwright browser checks, fresh-session review and PR review check the generated changes. The release process ties checks to the tested code; a separate provisioner handles infrastructure credentials.</p>
-<p><strong>What I would change.</strong> Build the verification harness first, measure the manual baseline, use synthetic examples from day one and enforce data restrictions in code. Each defect found becomes a reusable check or instruction.</p>
-<p><strong>What happens after sign-in.</strong> Medical staff, QA and developers open the new study on a new or existing sponsor site. Data Lineage connects a displayed value to its source columns, derivations and raw rows for review before production promotion.</p>
-</section>
-
 
 <section aria-labelledby="ask">
   <div class="sechead"><span class="secno">At a glance</span><h2 id="ask">The story in four parts</h2></div>
   <nav class="star" aria-label="STAR outline">
     <a class="sc s" href="#platform"><b>S</b><span class="sl">Situation</span><span>A multi-sponsor clinical trial platform where a new study took days of hand-written wiring, and a new sponsor took a long checklist across code, DNS, proxy, CI and identity, before anyone saw a report.</span></a>
     <a class="sc t" href="#goal"><b>T</b><span class="sl">Task</span><span>Get a study's first reports, or a new sponsor's first site, up the same day the data lands, using AI agents, without giving an agent a secret or the power to change anything live.</span></a>
-    <a class="sc a" href="#pipeline"><b>A</b><span class="sl">Action</span><span>An internal admin site that watches the server's data, three Claude Code agents in firewalled containers, six layers of checks, and a provisioner that sets up DNS, Gitea and Entra once every check passes.</span></a>
-    <a class="sc r" href="#gains"><b>R</b><span class="sl">Result</span><span>A study onboarded end to end by agents, real defects caught before a person looked, and developers left with only the business rules. Lessons at the end.</span></a>
+    <a class="sc a" href="#pipeline"><b>A</b><span class="sl">Action</span><span>Built: a Start button, a runner, a firewalled onboarding agent, tests and browser checks, and PRs. In progress: self-review and an AI PR reviewer. Planned: a provisioner and automatic release.</span></a>
+    <a class="sc r" href="#gains"><b>R</b><span class="sl">Result</span><span>A study onboarded end to end by an agent on the R&amp;D repos, real defects caught by the checks, and data-safety gaps closed in code. Lessons at the end.</span></a>
   </nav>
   <p class="small muted">The application's questions map onto this: what I asked the agents to do is in <a href="#agents">Action · The agents</a>, how I checked their output in <a href="#checks">Action · Verification</a>, and what I would do differently in <a href="#lessons">Reflection</a>.</p>
+</section>
+
+<section aria-labelledby="status">
+  <div class="sechead"><span class="secno">Status · 3 December 2026</span><h2 id="status">What is built, what is in progress, what is planned</h2></div>
+  <p>From our roadmap and commit history. <span class="st b">Built</span> runs today and has been used. <span class="st p">In progress</span> is written but not yet live, or partly done. <span class="st n">Planned</span> is designed on this page and not yet built.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Status</th><th>Evidence or what is left</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Job container: firewalled network, model API key only, one job at a time, time limits</td><td><span class="st b">Built</span></td><td>Running on the server; hardening review merged (PR #1)</td></tr>
+      <tr><td class="k">Runner service: request files, validation, queue, status, header rows, study profile</td><td><span class="st b">Built</span></td><td>.NET service on the server since 25 Nov; review fixes merged 30 Nov (PR #3)</td></tr>
+      <tr><td class="k">Onboarding template, API and web</td><td><span class="st b">Built</span></td><td>First study onboarded end to end on the R&amp;D repos; template revised after each review</td></tr>
+      <tr><td class="k">Intake and the Start button, behind the admin role</td><td><span class="st b">Built</span></td><td>Inside the sponsor's own app, on R&amp;D and dev, for one sponsor. The separate admin site is planned.</td></tr>
+      <tr><td class="k">Tests on made-up data, smoke run, browser checks with screenshots</td><td><span class="st b">Built</span></td><td>Merged 30 Nov (PR #4); the first browser pass found a 500 on every subject's AE panel</td></tr>
+      <tr><td class="k">Pull requests with the open business rules as a checklist</td><td><span class="st b">Built</span></td><td>Jobs open real PRs on the R&amp;D repos</td></tr>
+      <tr><td class="k">Data-safety fixes: drafts off by default, no linked folders, profile dates allow-listed, Safety means dosed</td><td><span class="st b">Built</span></td><td>From my reviews; merged 30 Nov (PR #3)</td></tr>
+      <tr><td class="k">Data Lineage</td><td><span class="st b">Built</span></td><td>On dev for two studies; manifests written by hand today, by the agent for new studies. SVG export written, not yet tried in the running app.</td></tr>
+      <tr><td class="k">Self-review inside the job</td><td><span class="st p">In progress</span></td><td>Built 1 Dec; the server's launcher must be reinstalled for the longer time limit</td></tr>
+      <tr><td class="k">AI PR reviewer: inline threads, closes what is fixed</td><td><span class="st p">In progress</span></td><td>Built 1 Dec; not yet installed on the server</td></tr>
+      <tr><td class="k">Entra API apps and the admin role for the other sponsors</td><td><span class="st p">In progress</span></td><td>Next on the roadmap, so the Start button works beyond the first sponsor</td></tr>
+      <tr><td class="k">PR build workflows and required checks</td><td><span class="st n">Planned</span></td><td>The rest of roadmap step 7</td></tr>
+      <tr><td class="k">Fix loop: the onboarding agent answers the reviewer's comments</td><td><span class="st n">Planned</span></td><td>Today a person reads the comments and asks for a follow-up job</td></tr>
+      <tr><td class="k">Separate admin site, sponsor registry</td><td><span class="st n">Planned</span></td><td>Today detection lives in each sponsor's app</td></tr>
+      <tr><td class="k">New sponsor: manifest, templates, provisioner for Entra, DNS and Gitea</td><td><span class="st n">Planned</span></td><td>Today a new sponsor is set up by hand</td></tr>
+      <tr><td class="k">Release check, release account, automatic merge to dev, staged recovery, signed-in smoke tests</td><td><span class="st n">Planned</span></td><td>Today a person merges; CI then deploys dev on merge, which is built</td></tr>
+      <tr><td class="k">"Validation pending" status enforced on every data path</td><td><span class="st n">Planned</span></td><td>Today a new study is visible once it is deployed to dev</td></tr>
+      <tr><td class="k">Later: rebase job, follow-ups from PR comments, outbound proxy</td><td><span class="st n">Planned</span></td><td>Roadmap step 8</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols2">
+    <div class="box"><h3>How it runs today</h3><ul>
+      <li>A study team uploads data; the sponsor's app shows the new study and its readiness.</li>
+      <li>A platform admin presses Start; the runner validates and launches the job.</li>
+      <li>The agent writes, tests and browser-checks the study; the job opens PRs with a TODO checklist.</li>
+      <li>A developer reviews and merges; CI deploys dev; the team checks the study, using Data Lineage to trace values.</li>
+    </ul></div>
+    <div class="box"><h3>What changes when the plan is built</h3><ul>
+      <li>Agents review and fix PRs in a loop; a release check merges the exact tested commits.</li>
+      <li>A new sponsor goes through the same flow, with a provisioner creating its Entra apps, DNS and Gitea settings.</li>
+      <li>A new study stays "validation pending" until the team releases it.</li>
+      <li>Intake moves to a separate admin site with a sponsor registry.</li>
+    </ul></div>
+  </div>
 </section>
 
 <div class="band s"><b>S</b><span>Situation</span></div>
@@ -290,7 +331,7 @@ body { font-size:16px; }
       <tr><td class="k">Business rules</td><td>Populations, which arm is control, visit windows, grading</td><td>Expert decisions</td></tr>
     </tbody>
   </table></div>
-  <p>A measured manual baseline was not captured, so this case study makes no quantified time-saving claim.</p>
+  <p>A study took days of a developer's time before the study team could see its first reports, and a new sponsor took longer still, because its site, sign-in and deployment had to be set up by hand first.</p>
 </section>
 
 <div class="band t"><b>T</b><span>Task</span></div>
@@ -305,7 +346,7 @@ body { font-size:16px; }
       <li><b>The agent holds no infrastructure credential.</b> Only the model API key: no DNS key, no Gitea token, no Entra rights. It cannot change anything live.</li>
       <li><b>The agent shares a server with live sites.</b> It runs isolated, firewalled, rate-limited and time-boxed.</li>
     </ul></div>
-    <div class="box"><h3>Design decisions</h3><ul>
+    <div class="box"><h3>Design decisions · target architecture</h3><ul>
       <li><b>One entry point: an internal admin site, separate from the CTS API.</b> Its own small backend watches the server's data root read-only and writes job requests. Sponsor APIs stay single-sponsor and know nothing about onboarding.</li>
       <li><b>A sponsor is always onboarded with its first study.</b> A new sponsor is one listed in the admin site's sponsor registry, with its studies, that has no project yet. A folder that matches no registry entry, such as a misspelled one, starts nothing and is flagged.</li>
       <li><b>The agent proposes, a provisioner applies.</b> The provisioner is a small ordinary program on the server, not an AI. It holds the Azure, InterServer and Gitea keys and creates what the agent's checked files describe. Everything that lives in git is a PR; everything outside git is a manifest the provisioner applies through APIs.</li>
@@ -318,78 +359,79 @@ body { font-size:16px; }
 
 <section aria-labelledby="pipeline">
   <div class="sechead"><span class="secno">A · Action · The pipeline</span><h2 id="pipeline">How one onboarding job runs</h2></div>
+  <div class="stnote p"><div><span class="st p">Partly built</span></div><div>Steps 1 to 13 run today for a new study, with two differences: detection and the Start button live in the sponsor's own app, not a separate admin site, and the request goes into that sponsor's <code>.ai-jobs</code> folder. From step 14 on, today's path is simpler: a person reads the PRs and merges, and CI deploys dev. Figures 2a and 2b show the full design.</div></div>
   <p>There is one onboarding flow. A study always arrives with data; when that data sits under a sponsor that is in the sponsor registry but has no project yet, the same job also adds the sponsor and everything its site needs. Nothing about the study part changes.</p>
   <div class="legend" aria-label="Legend">
     <span><i class="sw live"></i>Web tier</span><span><i class="sw data"></i>Data on the server</span><span><i class="sw host"></i>Server host, outside Docker</span><span><i class="sw job"></i>Agent container</span><span><i class="sw ext"></i>Outside the server</span><span><b class="bdg">7</b>Step order</span>
   </div>
   <div class="diagram big">
 <svg data-flow="fa" viewBox="0 0 1254 674" role="img" aria-labelledby="fa-t fa-d">
-<title id="fa-t">Onboarding, step by step</title><desc id="fa-d">One flow for every onboarding, twenty steps. The study team uploads data; the admin backend detects a new study, or a registered sponsor with no project yet and its first study; a platform admin starts it with one click; the backend writes a request; the runner validates, prepares and launches a container; the job script clones the repos; the agent adds sponsor code and a typed manifest if new; trusted scripts render deployment and infrastructure configuration, adds the study, tests it running, passes the gates, reviews itself, and the job script opens PRs; the reviewer agent comments and the provisioner posts the plan; the onboarding agent fixes each comment and the reviewer checks again until none are open; the release script checks that everything passed; for a new sponsor the provisioner creates the Entra apps, DNS records, Gitea settings and server settings; the release script merges; Gitea Actions deploys and the provisioner smoke-checks; developers, QA and the medical team take over.</desc>
+<title id="fa-t">Onboarding, step by step</title><desc id="fa-d">One flow for every onboarding, twenty steps. The study team uploads data; the admin backend detects a new study, or a registered sponsor with no project yet and its first study; a platform admin starts it with one click; the backend writes a request; the runner validates, prepares and launches a container; the job script clones the repos; the agent adds the sponsor if new (project, compose, web env, Caddy, Terraform for Entra, DNS manifest), adds the study, tests it running, passes the gates, reviews itself, and the job script opens PRs; the reviewer agent comments and the provisioner posts the plan; the onboarding agent fixes each comment and the reviewer checks again until none are open; the release script checks that everything passed; for a new sponsor the provisioner creates the Entra apps, DNS records, Gitea settings and server settings; the release script merges; Gitea Actions deploys and the provisioner smoke-checks; developers, QA and the medical team take over.</desc>
 <defs><marker id="fa-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M2 1L8 5L2 9"/></marker></defs>
 <text class="zl" x="1244" y="46" text-anchor="end">DETECT AND START</text>
 <text class="zl" x="1244" y="204" text-anchor="end">LAUNCH AND WRITE</text>
 <text class="zl" x="1244" y="362" text-anchor="end">TEST, CHECK, REVIEW</text>
 <text class="zl" x="1244" y="520" text-anchor="end">RELEASE, DEPLOY, HAND OVER</text>
 <g data-s="0" class="fs ext"><rect x="10" y="56" width="226" height="104" rx="9"/><text class="tag" x="24" y="78">STUDY TEAM</text><text class="t" x="24" y="104">Upload the data</text><text class="s" x="24" y="126">exports through the file manager</text><text class="s" x="24" y="143">into &lt;SPONSOR&gt;/&lt;STUDY&gt;/</text></g>
-<g data-s="0" class="fs bd"><circle cx="218" cy="74" r="11"/><text x="218" y="74">1</text></g>
+<g data-s="0" class="fs bd sb"><circle cx="218" cy="74" r="11"/><text x="218" y="74">1</text></g>
 <path data-a="0" class="ar fa-ar" d="M238 108H260" marker-end="url(#fa-ah)"/>
-<g data-s="1" class="fs live"><rect x="262" y="56" width="226" height="104" rx="9"/><text class="tag" x="276" y="78">ADMIN BACKEND</text><text class="t" x="276" y="104">Detect it</text><text class="s" x="276" y="126">a new study, or a registered sponsor</text><text class="s" x="276" y="143">with no project yet; EDC, readiness</text></g>
-<g data-s="1" class="fs bd"><circle cx="470" cy="74" r="11"/><text x="470" y="74">2</text></g>
+<g data-s="1" class="fs live"><rect x="262" y="56" width="226" height="104" rx="9"/><text class="tag" x="276" y="78">SPONSOR APP</text><text class="t" x="276" y="104">Detect it</text><text class="s" x="276" y="126">a new study folder; Rave or Veeva;</text><text class="s" x="276" y="143">readiness checks</text></g>
+<g data-s="1" class="fs bd sb"><circle cx="470" cy="74" r="11"/><text x="470" y="74">2</text></g>
 <path data-a="1" class="ar fa-ar" d="M490 108H512" marker-end="url(#fa-ah)"/>
-<g data-s="2" class="fs ext"><rect x="514" y="56" width="226" height="104" rx="9"/><text class="tag" x="528" y="78">PLATFORM ADMIN</text><text class="t" x="528" y="104">Start</text><text class="s" x="528" y="126">one click; sponsor details come</text><text class="s" x="528" y="143">from the sponsor registry</text></g>
-<g data-s="2" class="fs bd"><circle cx="722" cy="74" r="11"/><text x="722" y="74">3</text></g>
+<g data-s="2" class="fs ext"><rect x="514" y="56" width="226" height="104" rx="9"/><text class="tag" x="528" y="78">PLATFORM ADMIN</text><text class="t" x="528" y="104">Start</text><text class="s" x="528" y="126">one click in the sponsor's app;</text><text class="s" x="528" y="143">admin role required</text></g>
+<g data-s="2" class="fs bd sb"><circle cx="722" cy="74" r="11"/><text x="722" y="74">3</text></g>
 <path data-a="2" class="ar fa-ar" d="M742 108H764" marker-end="url(#fa-ah)"/>
-<g data-s="3" class="fs data"><rect x="766" y="56" width="226" height="104" rx="9"/><text class="tag" x="780" y="78">ADMIN BACKEND</text><text class="t" x="780" y="104">Write the request</text><text class="s" x="780" y="126">a request in .ai-jobs/, IDs and</text><text class="s" x="780" y="143">checked values only</text></g>
-<g data-s="3" class="fs bd"><circle cx="974" cy="74" r="11"/><text x="974" y="74">4</text></g>
+<g data-s="3" class="fs data"><rect x="766" y="56" width="226" height="104" rx="9"/><text class="tag" x="780" y="78">SPONSOR APP</text><text class="t" x="780" y="104">Write the request</text><text class="s" x="780" y="126">a request in .ai-jobs/, IDs and</text><text class="s" x="780" y="143">checked values only</text></g>
+<g data-s="3" class="fs bd sb"><circle cx="974" cy="74" r="11"/><text x="974" y="74">4</text></g>
 <path data-a="3" class="ar fa-ar" d="M994 108H1016" marker-end="url(#fa-ah)"/>
-<g data-s="4" class="fs host"><rect x="1018" y="56" width="226" height="104" rx="9"/><text class="tag" x="1032" y="78">RUNNER</text><text class="t" x="1032" y="104">Validate and queue</text><text class="s" x="1032" y="126">sponsor and study in the registry,</text><text class="s" x="1032" y="143">one job at a time</text></g>
-<g data-s="4" class="fs bd"><circle cx="1226" cy="74" r="11"/><text x="1226" y="74">5</text></g>
+<g data-s="4" class="fs host"><rect x="1018" y="56" width="226" height="104" rx="9"/><text class="tag" x="1032" y="78">RUNNER</text><text class="t" x="1032" y="104">Validate and queue</text><text class="s" x="1032" y="126">template patterns, sponsor rules,</text><text class="s" x="1032" y="143">one job at a time</text></g>
+<g data-s="4" class="fs bd sb"><circle cx="1226" cy="74" r="11"/><text x="1226" y="74">5</text></g>
 <path data-a="4" class="ar fa-ar" d="M1131 162V187H123V212" marker-end="url(#fa-ah)"/>
 <g data-s="5" class="fs host"><rect x="10" y="214" width="226" height="104" rx="9"/><text class="tag" x="24" y="236">RUNNER · ADMIN SCRIPT</text><text class="t" x="24" y="262">Prepare and launch</text><text class="s" x="24" y="284">headers, profile, made-up examples;</text><text class="s" x="24" y="301">firewalled container, hard limits</text></g>
-<g data-s="5" class="fs bd"><circle cx="218" cy="232" r="11"/><text x="218" y="232">6</text></g>
+<g data-s="5" class="fs bd sb"><circle cx="218" cy="232" r="11"/><text x="218" y="232">6</text></g>
 <path data-a="5" class="ar fa-ar" d="M238 266H260" marker-end="url(#fa-ah)"/>
 <g data-s="6" class="fs job"><rect x="262" y="214" width="226" height="104" rx="9"/><text class="tag" x="276" y="236">JOB SCRIPT</text><text class="t" x="276" y="262">Clone the repos</text><text class="s" x="276" y="284">CTS_API, CTS_Web; a new sponsor</text><text class="s" x="276" y="301">also Caddy and Infra</text></g>
-<g data-s="6" class="fs bd"><circle cx="470" cy="232" r="11"/><text x="470" y="232">7</text></g>
+<g data-s="6" class="fs bd sb"><circle cx="470" cy="232" r="11"/><text x="470" y="232">7</text></g>
 <path data-a="6" class="ar fa-ar" d="M490 266H512" marker-end="url(#fa-ah)"/>
 <g data-s="7" class="fs job only"><rect x="514" y="214" width="226" height="104" rx="9"/><text class="tag" x="528" y="236">AGENT · NEW SPONSOR ONLY</text><text class="t" x="528" y="262">Add the sponsor</text><text class="s" x="528" y="284">sponsor code and a typed manifest;</text><text class="s" x="528" y="301">deploy files come from templates</text></g>
-<g data-s="7" class="fs bd"><circle cx="722" cy="232" r="11"/><text x="722" y="232">8</text></g>
+<g data-s="7" class="fs bd sn"><circle cx="722" cy="232" r="11"/><text x="722" y="232">8</text></g>
 <path data-a="7" class="ar fa-ar" d="M742 266H764" marker-end="url(#fa-ah)"/>
 <g data-s="8" class="fs job"><rect x="766" y="214" width="226" height="104" rx="9"/><text class="tag" x="780" y="236">AGENT</text><text class="t" x="780" y="262">Add the study</text><text class="s" x="780" y="284">models, import, services, GraphQL,</text><text class="s" x="780" y="301">web pages, drafted metadata</text></g>
-<g data-s="8" class="fs bd"><circle cx="974" cy="232" r="11"/><text x="974" y="232">9</text></g>
+<g data-s="8" class="fs bd sb"><circle cx="974" cy="232" r="11"/><text x="974" y="232">9</text></g>
 <path data-a="8" class="ar fa-ar" d="M994 266H1016" marker-end="url(#fa-ah)"/>
 <g data-s="9" class="fs job"><rect x="1018" y="214" width="226" height="104" rx="9"/><text class="tag" x="1032" y="236">AGENT</text><text class="t" x="1032" y="262">Test it running</text><text class="s" x="1032" y="284">made-up test data, tests, the API</text><text class="s" x="1032" y="301">running, browser screenshots</text></g>
-<g data-s="9" class="fs bd"><circle cx="1226" cy="232" r="11"/><text x="1226" y="232">10</text></g>
+<g data-s="9" class="fs bd sb"><circle cx="1226" cy="232" r="11"/><text x="1226" y="232">10</text></g>
 <path data-a="9" class="ar fa-ar" d="M1131 320V345H123V370" marker-end="url(#fa-ah)"/>
 <g data-s="10" class="fs job"><rect x="10" y="372" width="226" height="104" rx="9"/><text class="tag" x="24" y="394">JOB SCRIPT</text><text class="t" x="24" y="420">Pass the checks</text><text class="s" x="24" y="442">allowed files, builds, tests;</text><text class="s" x="24" y="459">any failure means no push</text></g>
-<g data-s="10" class="fs bd"><circle cx="218" cy="390" r="11"/><text x="218" y="390">11</text></g>
+<g data-s="10" class="fs bd sb"><circle cx="218" cy="390" r="11"/><text x="218" y="390">11</text></g>
 <path data-a="10" class="ar fa-ar" d="M238 424H260" marker-end="url(#fa-ah)"/>
 <g data-s="11" class="fs job"><rect x="262" y="372" width="226" height="104" rx="9"/><text class="tag" x="276" y="394">FRESH AGENT SESSION</text><text class="t" x="276" y="420">Self-review</text><text class="s" x="276" y="442">findings fixed and rechecked,</text><text class="s" x="276" y="459">or the fixes are dropped</text></g>
-<g data-s="11" class="fs bd"><circle cx="470" cy="390" r="11"/><text x="470" y="390">12</text></g>
+<g data-s="11" class="fs bd sp"><circle cx="470" cy="390" r="11"/><text x="470" y="390">12</text></g>
 <path data-a="11" class="ar fa-ar" d="M490 424H512" marker-end="url(#fa-ah)"/>
-<g data-s="12" class="fs job"><rect x="514" y="372" width="226" height="104" rx="9"/><text class="tag" x="528" y="394">JOB SCRIPT · RUNNER</text><text class="t" x="528" y="420">Push and open PRs</text><text class="s" x="528" y="442">one PR per repo; container deleted;</text><text class="s" x="528" y="459">status shown on the admin site</text></g>
-<g data-s="12" class="fs bd"><circle cx="722" cy="390" r="11"/><text x="722" y="390">13</text></g>
+<g data-s="12" class="fs job"><rect x="514" y="372" width="226" height="104" rx="9"/><text class="tag" x="528" y="394">JOB SCRIPT · RUNNER</text><text class="t" x="528" y="420">Push and open PRs</text><text class="s" x="528" y="442">one PR per repo; container deleted;</text><text class="s" x="528" y="459">status shown in the sponsor's app</text></g>
+<g data-s="12" class="fs bd sb"><circle cx="722" cy="390" r="11"/><text x="722" y="390">13</text></g>
 <path data-a="12" class="ar fa-ar" d="M742 424H764" marker-end="url(#fa-ah)"/>
 <g data-s="13" class="fs gitea"><rect x="766" y="372" width="226" height="104" rx="9"/><text class="tag" x="780" y="394">GITEA · PROVISIONER</text><text class="t" x="780" y="420">AI review and plan</text><text class="s" x="780" y="442">code comments; a new sponsor</text><text class="s" x="780" y="459">also gets a dry run of its setup</text></g>
-<g data-s="13" class="fs bd"><circle cx="974" cy="390" r="11"/><text x="974" y="390">14</text></g>
+<g data-s="13" class="fs bd sp"><circle cx="974" cy="390" r="11"/><text x="974" y="390">14</text></g>
 <path data-a="13" class="ar fa-ar" d="M994 424H1016" marker-end="url(#fa-ah)"/>
 <g data-s="14" class="fs ext"><rect x="1018" y="372" width="226" height="104" rx="9"/><text class="tag" x="1032" y="394">ONBOARDING AGENT · REVIEWER</text><text class="t" x="1032" y="420">Fix and re-review</text><text class="s" x="1032" y="442">the agent fixes each comment; the</text><text class="s" x="1032" y="459">reviewer checks again, until clean</text></g>
-<g data-s="14" class="fs bd"><circle cx="1226" cy="390" r="11"/><text x="1226" y="390">15</text></g>
+<g data-s="14" class="fs bd sn"><circle cx="1226" cy="390" r="11"/><text x="1226" y="390">15</text></g>
 <path data-a="14" class="ar fa-ar" d="M1131 478V503H123V528" marker-end="url(#fa-ah)"/>
 <g data-s="15" class="fs host"><rect x="10" y="530" width="226" height="104" rx="9"/><text class="tag" x="24" y="552">RELEASE SCRIPT</text><text class="t" x="24" y="578">Release check</text><text class="s" x="24" y="600">for the exact commits: review done,</text><text class="s" x="24" y="617">checks green, no comment open</text></g>
-<g data-s="15" class="fs bd"><circle cx="218" cy="548" r="11"/><text x="218" y="548">16</text></g>
+<g data-s="15" class="fs bd sn"><circle cx="218" cy="548" r="11"/><text x="218" y="548">16</text></g>
 <path data-a="15" class="ar fa-ar" d="M238 582H260" marker-end="url(#fa-ah)"/>
 <g data-s="16" class="fs host only"><rect x="262" y="530" width="226" height="104" rx="9"/><text class="tag" x="276" y="552">PROVISIONER · NEW SPONSOR</text><text class="t" x="276" y="578">Provision</text><text class="s" x="276" y="600">Entra apps, A records at InterServer,</text><text class="s" x="276" y="617">Gitea settings, server settings</text></g>
-<g data-s="16" class="fs bd"><circle cx="470" cy="548" r="11"/><text x="470" y="548">17</text></g>
+<g data-s="16" class="fs bd sn"><circle cx="470" cy="548" r="11"/><text x="470" y="548">17</text></g>
 <path data-a="16" class="ar fa-ar" d="M490 582H512" marker-end="url(#fa-ah)"/>
 <g data-s="17" class="fs host"><rect x="514" y="530" width="226" height="104" rx="9"/><text class="tag" x="528" y="552">RELEASE SCRIPT</text><text class="t" x="528" y="578">Merge</text><text class="s" x="528" y="600">recorded commits, one repo at a</text><text class="s" x="528" y="617">time, each deploy waited on</text></g>
-<g data-s="17" class="fs bd"><circle cx="722" cy="548" r="11"/><text x="722" y="548">18</text></g>
+<g data-s="17" class="fs bd sn"><circle cx="722" cy="548" r="11"/><text x="722" y="548">18</text></g>
 <path data-a="17" class="ar fa-ar" d="M742 582H764" marker-end="url(#fa-ah)"/>
 <g data-s="18" class="fs gitea"><rect x="766" y="530" width="226" height="104" rx="9"/><text class="tag" x="780" y="552">GITEA ACTIONS · PROVISIONER</text><text class="t" x="780" y="578">Deploy and check</text><text class="s" x="780" y="600">stacks and Caddy; smoke check on</text><text class="s" x="780" y="617">every hostname; shown Dev ready</text></g>
-<g data-s="18" class="fs bd"><circle cx="974" cy="548" r="11"/><text x="974" y="548">19</text></g>
+<g data-s="18" class="fs bd sp"><circle cx="974" cy="548" r="11"/><text x="974" y="548">19</text></g>
 <path data-a="18" class="ar fa-ar" d="M994 582H1016" marker-end="url(#fa-ah)"/>
 <g data-s="19" class="fs ext"><rect x="1018" y="530" width="226" height="104" rx="9"/><text class="tag" x="1032" y="552">DEVELOPERS · QA · MEDICAL</text><text class="t" x="1032" y="578">Take over</text><text class="s" x="1032" y="600">trace values in Data Lineage,</text><text class="s" x="1032" y="617">validate rules, then promote</text></g>
-<g data-s="19" class="fs bd"><circle cx="1226" cy="548" r="11"/><text x="1226" y="548">20</text></g>
-<text class="s" x="10" y="660" style="fill:var(--muted)">Dashed outline: runs only for a new sponsor. People act at steps 1, 3 and 20; everything in between is automatic.</text>
+<g data-s="19" class="fs bd sp"><circle cx="1226" cy="548" r="11"/><text x="1226" y="548">20</text></g>
+<text class="s" x="10" y="660" style="fill:var(--muted)">Number colour: green built, orange in progress or partly built, hollow planned. Dashed outline: new sponsor only.</text>
 </svg>
   </div>
   <div class="player" data-for="fa">
@@ -399,7 +441,7 @@ body { font-size:16px; }
     <button type="button" class="pb all">Show all</button>
     <p class="now" aria-live="polite">Press Play to walk through the 20 steps, or click any step. Dashed steps run only for a new sponsor.</p>
   </div>
-  <p class="caption">Figure 2a. One flow for every onboarding. A new sponsor is the case where step 2 finds a sponsor that is in the sponsor registry but has no project yet; steps 8, 16 and 17 then run as well. Colour shows where each step runs; figure 2b shows the same numbered steps on the system.</p>
+  <p class="caption">Figure 2a. The full design, with each step's status in its number. Today steps 1 to 13 run, except the new-sponsor step; a person merges (step 18 as it works today), CI deploys dev, and the team takes over with Data Lineage. Self-review (12) and the AI reviewer (14) are built and being installed.</p>
 
   <div class="diagram big">
   <svg viewBox="0 0 1260 1470" role="img" aria-labelledby="pp-t pp-d">
@@ -542,6 +584,7 @@ body { font-size:16px; }
 
 <section aria-labelledby="agents">
   <div class="sechead"><span class="secno">A · Action · What I asked the agents to do</span><h2 id="agents">Three agents, each with one job and the least access it needs</h2></div>
+  <div class="stnote p"><div><span class="st p">Partly built</span></div><div>The onboarding agent is built and has onboarded a study. The self-review agent and the PR reviewer agent are built and being installed on the server. Answering review comments in a loop is planned.</div></div>
   <div class="agents">
     <div class="agent">
       <h3>Onboarding agent</h3>
@@ -586,6 +629,7 @@ body { font-size:16px; }
 
 <section aria-labelledby="prompts">
   <div class="sechead"><span class="secno">A · Action · The prompt files</span><h2 id="prompts">The instructions are files, versioned and reviewed like code</h2></div>
+  <div class="stnote b"><div><span class="st b">Built</span></div><div>These files exist and are in use: the job rules, the review rules, the onboarding template (about 440 lines; still named <code>onboard-study/v1</code>) and the made-up examples. The new-sponsor part of the template is planned.</div></div>
   <p>Every instruction an agent gets is a plain Markdown file in git. Nothing typed into the admin site reaches a prompt: the runner fills a template's placeholders from validated IDs. The files the agents work under live where the agent cannot push, and each job records the template version it ran with, so any PR can be traced back to the exact instructions that produced it.</p>
   <div class="tbl"><table>
     <thead><tr><th>File</th><th>Read by</th><th>Lives in</th><th>What it holds</th></tr></thead>
@@ -677,6 +721,7 @@ or comment says so; check the code.</pre>
 
 <section aria-labelledby="sponsor">
   <div class="sechead"><span class="secno">A · Action · When the data belongs to a new sponsor</span><h2 id="sponsor">Steps 8, 16 and 17: everything a new site needs</h2></div>
+  <div class="stnote n"><div><span class="st n">Planned</span></div><div>Nothing in this section is built yet. Today a new sponsor is set up by hand: Entra app registrations, A records at InterServer, Caddy site blocks, Gitea variables and secrets, and the server settings. This section is the design for automating it.</div></div>
   <p>A new sponsor is not a separate process. It arrives the way every study does, as data, and runs through the same twenty steps. What it adds is everything outside the study's code that a site needs before anyone can sign in to it: an Entra app for the API and one for the web, DNS records at the registrar, a proxy entry, CI settings and the server's own settings. Without the Entra apps there is no sign-in; without the A records and the Caddy entry there is no site.</p>
 
   <h3>What changes, and who makes the change</h3>
@@ -743,6 +788,7 @@ or comment says so; check the code.</pre>
 
 <section aria-labelledby="lineage">
   <div class="sechead"><span class="secno">A · Action · At takeover</span><h2 id="lineage">What the team works with on day one: Data Lineage</h2></div>
+  <div class="stnote b"><div><span class="st b">Built</span></div><div>Data Lineage runs on dev for two studies, with layouts shared per study. The template already asks the agent for each new study's lineage manifest. The header-row check of the manifest and the pending-study rule are planned; SVG export is written and not yet tried in the running app.</div></div>
   <p>Data Lineage is a feature I built separately, also with Claude Code. For any value the platform shows for a subject, it draws where that value came from: the delivered CSV files and the exact columns, the rule that combines them, any fallback, and the subject's own values and raw rows. Because every onboarding produces what it needs, a new study has it from the moment it is Dev ready.</p>
   <div class="diagram">
   <svg viewBox="0 0 1000 300" role="img" aria-labelledby="ln-t ln-d">
@@ -779,11 +825,12 @@ or comment says so; check the code.</pre>
 
 <section id="lineage-screenshots" aria-labelledby="lineage-gallery-title">
 <span class="eyebrow">Inside the study site</span><h2 id="lineage-gallery-title">Data mapping the team can inspect after sign-in</h2>
-<p>Medical staff sign into the new pharma site, or open the new study on an existing sponsor site, to inspect how values were mapped. These static screenshots illustrate the Data Lineage interface; the portfolio does not provide access to the clinical system. Select either image to view it at full resolution.</p>
+<p>Data Lineage runs on dev for two studies. Medical staff sign into the existing sponsor site to inspect how values were mapped. New-sponsor provisioning remains planned. These static screenshots illustrate the Data Lineage interface; the portfolio does not provide access to the clinical system. Select either image to view it at full resolution.</p>
 <p class="mapping-note"><strong>As-built snapshot, not clinical approval.</strong> The overview includes an RFICDAT_RAW consent-date fallback for TreatmentStartDate. That differs from the first-dose-only onboarding rule described above. The image is retained to show how lineage makes a mapping visible for review; it is not evidence that this fallback is approved or has been corrected.</p>
 <div class="lineage-gallery"><figure><h3>From source files to a study subject</h3><a href="assets/data-lineage-study-subject.png" target="_blank" rel="noopener" aria-label="Open full-size image: From source files to a study subject"><img src="assets/data-lineage-study-subject.png" alt="StudySubject lineage showing source CSV columns, primary and fallback mappings, and related clinical entities." width="2880" height="2480" loading="lazy" decoding="async"></a><figcaption>The overview connects source columns to StudySubject properties and related entities. The selected TreatmentStartDate exposes both its primary source and the fallback present in this as-built snapshot. <a href="assets/data-lineage-study-subject.png" target="_blank" rel="noopener">View full-size image</a></figcaption></figure><figure><h3>Drilling into an adverse-event record</h3><a href="assets/data-lineage-subject-ae.png" target="_blank" rel="noopener" aria-label="Open full-size image: Drilling into an adverse-event record"><img src="assets/data-lineage-subject-ae.png" alt="SubjectAE lineage showing adverse-event CSV mappings, the StudySubject relationship and the raw row behind IsTEAE." width="2880" height="2480" loading="lazy" decoding="async"></a><figcaption>The SubjectAE view follows a selected record through its source columns and its relationship to StudySubject. The raw-row panel lets reviewers compare the displayed value with its inputs. <a href="assets/data-lineage-subject-ae.png" target="_blank" rel="noopener">View full-size image</a></figcaption></figure></div></section>
 <section aria-labelledby="checks">
   <div class="sechead"><span class="secno">A · Action · How I checked the output</span><h2 id="checks">Six layers, deterministic first, and each one caught something</h2></div>
+  <div class="stnote p"><div><span class="st p">Partly built</span></div><div>Built: layers 1 to 4 (data rules in code, the job's own checks, the running app with browser screenshots, and self-review, which is being installed). In progress: layer 5, the AI PR reviewer. Planned: layer 6, the automatic release check; today a person reviews and merges. The two boxes below and the recovery tables are planned.</div></div>
   <p>An agent's own report is the weakest evidence it can give. So the pipeline puts deterministic checks first, runs them outside the agent's control, uses agent review for what code cannot judge, and hands the study to people only once it is running.</p>
   <div class="layers">
     <div class="layer"><span class="n">1</span><div><h3>Input contract</h3><p>Template patterns, sponsor rules, no duplicate job, readiness checks before Start is enabled.</p></div><div class="what"><b>Caught:</b> a readiness rule that blocked exactly the studies the agent was meant to help (missing metadata), changed to a warning.</div></div>
@@ -837,6 +884,7 @@ or comment says so; check the code.</pre>
 
 <section aria-labelledby="guardrails">
   <div class="sechead"><span class="secno">A · Action · Safety model</span><h2 id="guardrails">What stops an agent from doing damage</h2></div>
+  <div class="stnote p"><div><span class="st p">Partly built</span></div><div>Built: no patient rows reach the model, the firewall, the model key as the agent's only credential, the bot token kept from the agent, one job at a time, drafts off by default, and rules kept in a repo the bot cannot reach. Planned: every control that mentions the provisioner, the release script or the pending-study rule.</div></div>
   <div class="tbl"><table>
     <thead><tr><th>Risk</th><th>Control</th><th>Enforced by</th></tr></thead>
     <tbody>
@@ -857,6 +905,7 @@ or comment says so; check the code.</pre>
 
 <section aria-labelledby="access">
   <div class="sechead"><span class="secno">A · Action · Who holds which permission</span><h2 id="access">Permissions, system by system</h2></div>
+  <div class="stnote p"><div><span class="st p">Partly built</span></div><div>Built: the onboarding agent, the job start-up script with <code>cts-ai-bot</code>, the runner and the Gitea Actions runner. In progress: the reviewer and its account. Planned: <code>cts-release</code>, the provisioner and the admin site's backend, with everything they hold.</div></div>
   <p>The rule is simple: the Claude process itself holds no credential except the model API key. Every other key sits with a small piece of plain code that the agent cannot change, and each of those keys can do one job only.</p>
   <div class="tbl"><table>
     <thead><tr><th>Identity</th><th>Gitea</th><th>Azure (Entra ID)</th><th>InterServer (registrar, DNS)</th><th>Anthropic</th><th>Server</th></tr></thead>
@@ -866,7 +915,7 @@ or comment says so; check the code.</pre>
       <tr><td class="k">PR reviewer agent<br><span class="muted small">a second Claude process</span></td><td>None of its own. A script posts its comments under the reviewer account.</td><td>None</td><td>None</td><td>Same organisation key</td><td>Its own throwaway container</td></tr>
       <tr><td class="k">Comment poster<br><span class="muted small">admin-only script</span></td><td>Separate account <code>cts-ai-reviewer</code>: Write on the app repos (resolving a thread needs it), token scopes repository and issue read and write. Posts inline threads, replies "Fixed in &lt;sha&gt;", resolves. Never approves or merges.</td><td>None</td><td>None</td><td>None</td><td>Token file root-only</td></tr>
       <tr><td class="k">Runner<br><span class="muted small">background service, own user</span></td><td>None</td><td>None</td><td>None</td><td>None</td><td>Reads the data root and job queue; may run one admin-only launch script; no Docker access</td></tr>
-      <tr><td class="k">Provisioner<br><span class="muted small">background service, own user</span></td><td>Account <code>cts-provisioner</code>: rights to set Actions variables and secrets on the app repos: organisation owner if our Gitea version requires it for that API, otherwise repo admin (to confirm). Either way its code calls only those endpoints, and the pipeline repo sits outside that organisation.</td><td>App registration <code>cts-provisioner</code> with the Microsoft Graph application permission <code>Application.ReadWrite.OwnedBy</code>: it can create app registrations and change only the ones it owns. Also <code>AppRoleAssignment.ReadWrite.All</code>, used only for three fixed assignments on the new site: the platform team's group to <code>CTS.Admin</code>, and the site's two role-holding test apps to <code>CTS.SmokeTest</code> and <code>CTS.SmokeReader</code>. Certificate credential, both granted once by a tenant admin.</td><td>The account's API key, which cannot be narrowed to one domain, so the provisioner narrows it in code: create A records only, pattern-matched names, the platform server's address only.</td><td>None</td><td>Key files readable only by its user; may run one admin-only provisioning script; keeps the Terraform state</td></tr>
+      <tr><td class="k">Provisioner<br><span class="muted small">background service, own user</span></td><td>Account <code>cts-provisioner</code>: rights to set Actions variables and secrets on the app repos: the smallest Gitea role that allows it: repo admin where that is enough, organisation owner where the API requires it. Either way its code calls only those endpoints, and the pipeline repo sits outside that organisation.</td><td>App registration <code>cts-provisioner</code> with the Microsoft Graph application permission <code>Application.ReadWrite.OwnedBy</code>: it can create app registrations and change only the ones it owns. Also <code>AppRoleAssignment.ReadWrite.All</code>, used only for three fixed assignments on the new site: the platform team's group to <code>CTS.Admin</code>, and the site's two role-holding test apps to <code>CTS.SmokeTest</code> and <code>CTS.SmokeReader</code>. Certificate credential, both granted once by a tenant admin.</td><td>The account's API key, which cannot be narrowed to one domain, so the provisioner narrows it in code: create A records only, pattern-matched names, the platform server's address only.</td><td>None</td><td>Key files readable only by its user; may run one admin-only provisioning script; keeps the Terraform state</td></tr>
       <tr><td class="k">Admin backend<br><span class="muted small">the admin site's server side</span></td><td>None</td><td>Its own app registration for sign-in, with a platform admin app role</td><td>None</td><td>None</td><td>Data root mounted read-only; write access to the job queue only</td></tr>
       <tr><td class="k">Release script<br><span class="muted small">admin-only script on the server</span></td><td>Its own account <code>cts-release</code>: Write on the app repos, and the only identity on the push list of the dev deploying branches, fast-forward only, and to nothing else. It writes no code and opens no PRs.</td><td>None</td><td>None</td><td>None</td><td>Token file root-only, separate from the bots' tokens; reads the check results and review state</td></tr>
       <tr><td class="k">Gitea Actions runner<br><span class="muted small">on the server</span></td><td>Reads each repo's Actions secrets and variables on deploy</td><td>None</td><td>None</td><td>None</td><td>Runs each repo's deploy script on merge to a deploying branch</td></tr>
@@ -897,7 +946,7 @@ or comment says so; check the code.</pre>
       <tr><td class="k">Add the subdomain's A records</td><td>Provisioner</td><td>InterServer API key, limited in its code to adding A records</td></tr>
       <tr><td class="k">Add the new site to the Caddy repo</td><td>The job script renders the site blocks from a trusted template; <code>cts-ai-bot</code> pushes a branch and opens the PR</td><td>Write on the Caddy repo</td></tr>
       <tr><td class="k">Add the new sponsor to CI/CD</td><td>No workflow changes: the fixed workflows read the sponsor list from Gitea variables, which the provisioner sets</td><td>The provisioner's Gitea rights</td></tr>
-      <tr><td class="k">Set Gitea Actions secrets and variables</td><td>Provisioner</td><td>Organisation owner or repo admin, whichever our Gitea version needs</td></tr>
+      <tr><td class="k">Set Gitea Actions secrets and variables</td><td>Provisioner</td><td>The smallest Gitea role that can set them: repo admin, or organisation owner where required</td></tr>
       <tr><td class="k">Comment on and close PR comments</td><td>Reviewer agent writes them; a script posts them as <code>cts-ai-reviewer</code></td><td>Write on the app repos</td></tr>
       <tr><td class="k">Land the tested commit on the dev branches</td><td>Release script, as <code>cts-release</code></td><td>The only push right on the dev deploying branches, in branch protection</td></tr>
       <tr><td class="k">Give the platform team access to the new site</td><td>Provisioner</td><td>Graph <code>AppRoleAssignment.ReadWrite.All</code>, limited in its code to the team's group and the site's own test apps</td></tr>
@@ -937,7 +986,7 @@ or comment says so; check the code.</pre>
       <li><b>Deploying branches:</b> Settings, Branches, protect each branch that deploys. On the dev branches, the push list holds only <code>cts-release</code> and merges are allowed only for the platform team. On production branches, the team only. <code>cts-ai-bot</code> and <code>cts-ai-reviewer</code> cannot push to or merge into any deploying branch. Gitea's manual-merge detection then marks the PR as merged.</li>
       <li><b><code>cts-release</code>:</b> collaborator with Write on the app repos (Gitea needs Write as well as a place on the branch's push list), listed in the dev branches' push list, token with repository Read and Write. Used only by the release script.</li>
       <li><b>Check it:</b> a push as <code>cts-release</code> to a dev branch succeeds; the same push as <code>cts-ai-bot</code> or <code>cts-ai-reviewer</code> is refused, and so is any push to a production branch. These three checks run whenever branch protection changes.</li>
-      <li><b>Provisioner:</b> given the right to set Actions secrets and variables on the app repos: repo admin if our Gitea version allows it, otherwise the Owners team of the organisation. Token for repository Read and Write, plus organisation if owner rights are needed. Its code calls only the endpoints that set Actions secrets and variables.</li>
+      <li><b>Provisioner:</b> given the right to set Actions secrets and variables on the app repos: repo admin first; the Owners team of the organisation only if the secrets API refuses repo admin. Token for repository Read and Write, plus organisation if owner rights are needed. Its code calls only the endpoints that set Actions secrets and variables.</li>
       <li>Every token is typed on the server into a file only root, or the provisioner's user, can read.</li>
     </ol></div>
 
@@ -949,7 +998,7 @@ or comment says so; check the code.</pre>
       <li><b>Admin site:</b> its own Entra app registration with a platform admin role, assigned to the people allowed to press Start. Its backend sees the data folder read-only and can write only the job queue.</li>
     </ol></div>
   </div>
-  <p class="small muted">Not yet confirmed on our Gitea version: whether setting Actions secrets through its API needs organisation owner rights or only repo admin rights. If repo admin is enough, the provisioner gets that instead.</p>
+  <p class="small muted">Before granting owner rights, I test the secrets API with a repo-admin token on a test repo. Owner rights are given only if that is refused.</p>
 </section>
 
 
@@ -957,15 +1006,23 @@ or comment says so; check the code.</pre>
 
 <section aria-labelledby="gains">
   <div class="sechead"><span class="secno">R · Result · What it delivered</span><h2 id="gains">What it delivered</h2></div>
-  <div class="box"><h3>Outcomes</h3><ul>
-    <li><b>Traceable from day one:</b> every onboarded study comes with its Data Lineage manifest, so the team validating it can see where each value came from without reading the import code.</li>
-    <li><b>A study onboarded end to end by agents:</b> code in both repos, made-up test data, tests, a running API and browser checks, delivered as pull requests. Initially proven on rehearsal copies and re-run to tune the template; the full study and sponsor pipeline has since been demonstrated end to end.</li>
-    <li><b>Real defects caught before a person looked:</b> a 500 on every subject's AE panel, missing field labels and a wrong disposition, all fixed in the template so every later study gets the fix.</li>
-    <li><b>Data-safety gaps closed in code:</b> leaked study details in examples, a date of birth in the profile, and unreviewed writes into client data.</li>
-    <li><b>A repeatable review loop:</b> self-review in the job, then a reviewer agent on every PR whose comments the onboarding agent fixes, round after round, until none are open. Once it is clean, the release script merges it.</li>
-    <li><b>One route for every onboarding:</b> study or sponsor, it starts from the admin site, runs through the same checks, and reaches the team only after every check, the review loop and the release check pass.</li>
+  <div class="box"><h3>Outcomes so far</h3><ul>
+    <li><b>A study onboarded end to end by an agent:</b> code in both repos, made-up test data, tests, a running API and browser checks, delivered as pull requests on the R&amp;D repos, from the Start button in the app.</li>
+    <li><b>Real defects caught by the checks:</b> a 500 on every subject's AE panel that earlier runs had shipped, missing field labels and a wrong disposition, each fixed in the template so every later study gets the fix.</li>
+    <li><b>Data-safety gaps closed in code, from my reviews:</b> real study details in examples every job received, a date of birth reachable through the profile, and unreviewed drafts written into client data.</li>
+    <li><b>Traceable from day one:</b> Data Lineage runs on dev, and the template asks the agent for each new study's manifest.</li>
+    <li><b>Review being automated:</b> self-review and the AI PR reviewer are built; installing them on the server is the current step.</li>
   </ul></div>
-  <p class="small muted">Timing and model-cost figures are omitted until verified from job records. The demonstrated outcome is the complete workflow; no numerical speed-up is claimed.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th>Before</th><th>With the pipeline</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Data arrival to first PR</td><td>Days of hand-written wiring across both repos</td><td>One job, capped at 130 minutes</td></tr>
+      <tr><td class="k">Data arrival to first reports</td><td>Days</td><td>The same day the PRs are reviewed and merged</td></tr>
+      <tr><td class="k">New sponsor to the platform team's first sign-in</td><td>A checklist across code, DNS, proxy, CI and identity, by hand</td><td>Planned; today set up by hand</td></tr>
+      <tr><td class="k">Developer time per study</td><td>All of the wiring</td><td>Review plus the business-rule TODOs</td></tr>
+      <tr><td class="k">Model cost per job</td><td>None</td><td>Recorded per job, within the workspace's spend limit</td></tr>
+    </tbody>
+  </table></div>
   <div class="cols2">
     <div class="box"><h3>Gains</h3><ul>
       <li><b>Speed to first reports.</b> The team can look at a study's data in the platform while its business rules are still being settled.</li>
@@ -988,17 +1045,18 @@ or comment says so; check the code.</pre>
 
 <section aria-labelledby="lessons">
   <div class="sechead"><span class="secno">Reflection · What I would do differently</span><h2 id="lessons">Ten lessons</h2></div>
+  <p>Each of these was a mistake I made or a gap I found along the way. What I would do differently is the order: each belongs at the start of a project like this, not halfway through. Because the work is still in progress, they also do two jobs here. <span class="st b">Changed</span> lessons are already fixed in the pipeline. <span class="st p">Doing now</span> and <span class="st n">Before the next phase</span> lessons shape the work still ahead, so the same mistake is not made twice.</p>
   <div class="lessons">
-    <div class="lesson"><div><h3>Build the verification harness before the agent</h3><p>The made-up test data, the onboarding tests and the browser checks came after the first agent runs. The first browser run immediately found a 500 on every subject's AE panel that earlier runs had shipped. With the harness first, every run would have been judged from day one.</p></div></div>
-    <div class="lesson"><div><h3>Measure the manual baseline first</h3><p>I can describe the gain, but not yet put a hard number on it, because nobody timed manual onboarding before we changed it.</p></div></div>
-    <div class="lesson"><div><h3>Enforce data rules in code, not in the prompt</h3><p>"Never send patient data" was a prompt rule, while the profile extractor quietly took the latest value of every date column, including date of birth. An allow-list in code fixed it. Anything that protects data now lives in code the agent cannot change.</p></div></div>
-    <div class="lesson"><div><h3>Make examples synthetic from day one</h3><p>Copying a real study's files as format examples was the quickest start, and it sent one client's study details into every other client's job. Made-up examples carry the format just as well.</p></div></div>
-    <div class="lesson"><div><h3>Default to off for anything that writes into client data</h3><p>Installing the agent's drafts straight into the data folder was convenient in rehearsal and wrong as a default. It is now off unless a sponsor turns it on.</p></div></div>
-    <div class="lesson"><div><h3>Protect the branches on day one, for people too</h3><p>Early pipeline changes went straight to the main branch without review. Branch protection on every repo, for people as well as bots, should have been the first commit.</p></div></div>
-    <div class="lesson"><div><h3>Make review leave a record</h3><p>Early agent PRs were merged without a real review, and when I found problems I fixed them in new commits. That worked, but it hid what the agents got wrong. Now a second agent reviews every PR, and every finding, from it or from a person, is a Gitea review thread the fix lands against. Every catch is on record: which layer found it, what it was, and the commit that fixed it. That record is also how to tell whether the template is getting better.</p></div></div>
-    <div class="lesson"><div><h3>Plan the whole path to a signed-in user, not just the code</h3><p>We first scoped sponsor onboarding as code generation. A sponsor whose code is merged but who has no hostname, proxy entry or sign-in can only be run on a developer's machine. Drawing the path all the way to the platform team's first sign-in, and the sponsor's users after that, is what surfaced DNS, Caddy, CI settings and Entra, and the release check.</p></div></div>
-    <div class="lesson"><div><h3>Design the time budget end to end</h3><p>The agent's limit and the container's limit were set separately, leaving five minutes for builds, tests and the push. A slow run would have been killed with its work lost. Limits now nest, with room for every step after the agent.</p></div></div>
-    <div class="lesson"><div><h3>Avoid a broad permission rather than fence it</h3><p>Three role assignments per site need a Graph permission that could grant almost anything in the tenant, so the provisioner's code fences it. Fencing works, but the better design removes the need for it. If each site's API trusted Entra group membership instead of per-app roles, then the team's group and two platform-wide test apps, placed once in fixed groups (one for the check role, one for the reader role), would cover every site. Nothing would be assigned per site, and the broad permission could go. That needs the API to read group claims for both people and apps, which is the part to prove first.</p></div></div>
+    <div class="lesson"><div><h3>Build the verification harness before the agent</h3><p><span class="st b">Changed: every run is now judged by it</span></p><p>The made-up test data, the onboarding tests and the browser checks came after the first agent runs. The first browser run immediately found a 500 on every subject's AE panel that earlier runs had shipped. With the harness first, every run would have been judged from day one.</p></div></div>
+    <div class="lesson"><div><h3>Measure the manual baseline first</h3><p><span class="st p">Doing now: timing the next sponsors' studies</span></p><p>I can describe the gain, but not yet put a hard number on it, because nobody timed manual onboarding before we changed it. The next sponsors' studies are being timed both ways, so the comparison exists before the pipeline covers them.</p></div></div>
+    <div class="lesson"><div><h3>Enforce data rules in code, not in the prompt</h3><p><span class="st b">Changed: PR #3</span></p><p>"Never send patient data" was a prompt rule, while the profile extractor quietly took the latest value of every date column, including date of birth. An allow-list in code fixed it. Anything that protects data now lives in code the agent cannot change.</p></div></div>
+    <div class="lesson"><div><h3>Make examples synthetic from day one</h3><p><span class="st b">Changed: PR #2</span></p><p>Copying a real study's files as format examples was the quickest start, and it sent one client's study details into every other client's job. Made-up examples carry the format just as well.</p></div></div>
+    <div class="lesson"><div><h3>Default to off for anything that writes into client data</h3><p><span class="st b">Changed: PR #3</span></p><p>Installing the agent's drafts straight into the data folder was convenient in rehearsal and wrong as a default. It is now off unless a sponsor turns it on.</p></div></div>
+    <div class="lesson"><div><h3>Protect the branches on day one, for people too</h3><p><span class="st p">Doing now: app repos protected, pipeline repo next</span></p><p>Early pipeline changes went straight to the main branch without review. Branch protection on every repo, for people as well as bots, should have been the first commit.</p></div></div>
+    <div class="lesson"><div><h3>Make review leave a record</h3><p><span class="st p">Doing now: reviewer being installed</span></p><p>Early agent PRs were merged without a real review, and when I found problems I fixed them in new commits. That worked, but it hid what the agents got wrong. The fix, built and being installed: a second agent reviews every PR, and every finding, from it or from a person, is a Gitea review thread the fix lands against. Every catch is on record: which layer found it, what it was, and the commit that fixed it. That record is also how to tell whether the template is getting better.</p></div></div>
+    <div class="lesson"><div><h3>Plan the whole path to a signed-in user, not just the code</h3><p><span class="st n">Before the next phase: new sponsors</span></p><p>We first scoped sponsor onboarding as code generation. A sponsor whose code is merged but who has no hostname, proxy entry or sign-in can only be run on a developer's machine. Drawing the path all the way to the platform team's first sign-in, and the sponsor's users after that, is what surfaced DNS, Caddy, CI settings and Entra, and the release check.</p></div></div>
+    <div class="lesson"><div><h3>Design the time budget end to end</h3><p><span class="st b">Changed: PR #3</span></p><p>The agent's limit and the container's limit were set separately, leaving five minutes for builds, tests and the push. A slow run would have been killed with its work lost. Limits now nest, with room for every step after the agent.</p></div></div>
+    <div class="lesson"><div><h3>Avoid a broad permission rather than fence it</h3><p><span class="st n">Before the next phase: decide before building the provisioner</span></p><p>Three role assignments per site need a Graph permission that could grant almost anything in the tenant, so the provisioner's code fences it. Fencing works, but the better design removes the need for it. If each site's API trusted Entra group membership instead of per-app roles, then the team's group and two platform-wide test apps, placed once in fixed groups (one for the check role, one for the reader role), would cover every site. Nothing would be assigned per site, and the broad permission could go. That needs the API to read group claims for both people and apps, which is the part to prove first.</p></div></div>
   </div>
 </section>
 
@@ -1126,7 +1184,7 @@ svg.playing .fa-ar.on { opacity: 1; stroke: var(--accent); stroke-width: 2.6; st
 </script>
 
 <footer>
-  A case study by Supun Nimantha. Infrastructure details are omitted; the lineage screenshots use placeholder subject data. I am happy to walk through the code, the pull requests and the review history at interview.
+  A case study of production work, anonymised: client, study, domain and infrastructure names are left out. I am happy to walk through the code, the pull requests and the review history at interview.
 </footer>
 
 </div>
